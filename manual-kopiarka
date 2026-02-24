@@ -1,0 +1,108 @@
+.TH kopiarka.sh 1 "May 2024" "Version 1.1" "Backup Script Manual"
+.SH NAME
+kopiarka.sh \- A script for scheduled folder backups and management of active backups.
+
+.SH SYNOPSIS
+.B kopiarka.sh
+.RI [ source_folder destination_folder backup_frequency]
+.br
+.B kopiarka.sh
+
+.SH DESCRIPTION
+The \fBkopiarka.sh\fP script is used to copy folders according to a specified schedule and manage active backup processes. The script can be run interactively or with command-line arguments.
+
+.SH OPTIONS
+.TP
+\fBsource_folder\fP
+The folder(s) to be backed up. When providing multiple folders, separate them with spaces. Required when running the script with arguments.
+
+.TP
+\fBdestination_folder\fP
+The destination folder where backups will be stored. Required when running the script with arguments.
+
+.TP
+\fBbackup_frequency\fP
+The frequency of backups. Accepted values are:
+.RS 4
+.TP
+.B 1m
+Backup every minute.
+.TP
+.B 1d
+Backup every day.
+.TP
+.B 2d
+Backup every two days.
+.TP
+.B 7d
+Backup every week.
+.RE
+
+.SH USAGE
+Running \fBkopiarka.sh\fP without arguments will start the interactive mode.
+
+.SH INTERACTIVE MODE
+In interactive mode, the user can choose from the following options:
+.TP
+.B 1. Utwórz nową kopię zapasową
+Allows the user to specify source folders, destination folder, and backup frequency. The script then schedules the backup process.
+
+.TP
+.B 2. Pokaż/Usuń aktywne kopie zapasowe
+Displays active backups and allows the user to stop any of them.
+
+.TP
+.B 3. Wyjdź
+Exits the script.
+
+.SH ARGUMENT MODE
+Running \fBkopiarka.sh\fP with the required arguments will immediately start the backup process with the specified parameters.
+
+.SH EXAMPLES
+.TP
+To start the script in interactive mode:
+.RS 4
+.B ./kopiarka.sh
+.RE
+
+.TP
+To start a backup of "/home/user/source" to "/home/user/backup" every day:
+.RS 4
+.B ./kopiarka.sh /home/user/source /home/user/backup 1d
+.RE
+
+.SH FUNCTIONS
+.TP
+.B backup_folders(destination)
+Copies the source folders to the destination folder. Reports errors if the copy fails or if the source and destination folders are the same.
+
+.TP
+.B schedule_backup(backup_frequency)
+Schedules the backup based on the given frequency.
+
+.TP
+.B save_backup_info()
+Saves information about the active backup, including date, destination folder, source folders, frequency, and process PID.
+
+.TP
+.B stop_process(pid_to_stop)
+Stops the backup process with the specified PID.
+
+.TP
+.B show_active_backups()
+Displays active backups and allows the user to stop any of them.
+
+.SH FILES
+.B backup_info_dir
+The directory where information about active backups is stored. Default is \fB$HOME/kopie\fP.
+
+.SH AUTHOR
+Kacper Mikołajuk (s198254@student.pg.edu.pl)
+
+.SH LICENSE
+Licensed under GPL (see /usr/share/common-licenses/GPL for more details or contact the Free Software Foundation for a copy).
+
+.SH BUGS
+Report bugs to Kacper Mikołajuk (s198254@student.pg.edu.pl).
+
+
